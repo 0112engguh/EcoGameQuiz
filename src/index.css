@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+
+  --color-cream: #F6F4EC;
+  --color-stone: #ECE9DC;
+  --color-ink: #14261E;
+  --color-ink-muted: #43594F;
+  --color-forest: #17593F;
+  --color-forest-hover: #10422E;
+  --color-forest-tint: #E4F2EB;
+  --color-forest-tint-ink: #134A34;
+  --color-ochre: #B85A14;
+  --color-ochre-hover: #97480D;
+  --color-border-soft: #C8D0C6;
+  --color-border-control: #76867C;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-cream);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-cream);
+    /* Topographical contour motif reinforcing Indonesian field-journal identity */
+    background-image: radial-gradient(circle at 12% 8%, rgba(23, 89, 63, 0.05) 0%, transparent 45%),
+      radial-gradient(circle at 88% 92%, rgba(184, 90, 20, 0.05) 0%, transparent 40%);
+    color: var(--color-ink);
+    line-height: 1.5;
+  }
+
+  /* Pointer cursor base layer for all interactive controls */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :where(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid #14261E;
+    outline-offset: 2px;
+  }
+
+  /* Native modal dialog scroll containment */
+  dialog:modal {
+    overscroll-behavior: contain;
+    margin: auto;
+  }
+
+  dialog::backdrop {
+    background: rgba(20, 38, 30, 0.55);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Smooth non-motion color/background transitions remain active under reduced motion */
+.eco-interactive {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eco-interactive {
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+  }
+}

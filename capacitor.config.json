@@ -1,0 +1,6 @@
+{
+  "appId": "id.ecoranger.app",
+  "appName": "EcoRanger",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

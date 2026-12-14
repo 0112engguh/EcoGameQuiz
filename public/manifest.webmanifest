@@ -1,0 +1,26 @@
+{
+  "name": "EcoRanger: Penjaga Ekosistem",
+  "short_name": "EcoRanger",
+  "description": "Kuis studi kasus konservasi alam dan satwa dilindungi Indonesia yang dapat dimainkan secara offline.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F6F4EC",
+  "theme_color": "#17593F",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
